@@ -39,5 +39,3 @@ Uruchom testy: `npm test`
 Uruchom uslugi: `docker compose up --build`
 
 Frontend bedzie dostepny na porcie 4200, a backend na porcie 8000.
-
-Frontend (Angular) dodamy jako osobny modul w kolejnym kroku.
