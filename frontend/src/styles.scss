@@ -1,0 +1,51 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap");
+
+:root {
+  --ink-900: #1b1f1d;
+  --ink-700: #2d3430;
+  --ink-600: #4a524e;
+  --ink-500: #6d756f;
+  --ink-inverse: #ffffff;
+
+  --accent: #e65e1a;
+  --accent-strong: #c04a0f;
+  --accent-soft: rgba(230, 94, 26, 0.15);
+
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-strong: #ffffff;
+  --border: rgba(27, 31, 29, 0.18);
+  --border-light: rgba(27, 31, 29, 0.1);
+  --shadow-soft: 0 18px 40px rgba(34, 40, 37, 0.12);
+
+  --mono-font:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--ink-900);
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(255, 229, 186, 0.7),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(235, 162, 96, 0.4),
+      transparent 50%
+    ),
+    linear-gradient(145deg, #fdf6ee 0%, #f7efe3 100%);
+  min-height: 100vh;
+}
+
+button,
+input {
+  font-family: inherit;
+}

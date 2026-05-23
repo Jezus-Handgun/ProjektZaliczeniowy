@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sprawozdanie - ProjektZaliczeniowy</title>
+    <style>
+      @page {
+        margin: 2cm;
+      }
+      :root {
+        color-scheme: light;
+      }
+      body {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 12pt;
+        line-height: 1.45;
+        color: #111111;
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0 0 0.4rem 0;
+      }
+      h1 {
+        font-size: 20pt;
+        text-align: center;
+        margin-bottom: 1.2rem;
+      }
+      h2 {
+        font-size: 15pt;
+        margin-top: 1.4rem;
+        border-bottom: 1px solid #999999;
+        padding-bottom: 0.2rem;
+      }
+      h3 {
+        font-size: 12.5pt;
+        margin-top: 0.8rem;
+      }
+      .meta {
+        margin-bottom: 1.2rem;
+      }
+      .meta p {
+        margin: 0.2rem 0;
+      }
+      .placeholder {
+        color: #666666;
+        font-style: italic;
+      }
+      ul {
+        margin: 0.3rem 0 0.3rem 1.2rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 0.6rem;
+      }
+      th,
+      td {
+        border: 1px solid #b5b5b5;
+        padding: 0.4rem 0.5rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #f3f3f3;
+      }
+      code,
+      pre {
+        font-family: "Courier New", Courier, monospace;
+        font-size: 10.5pt;
+      }
+      pre {
+        background: #f7f7f7;
+        padding: 0.6rem;
+        border: 1px solid #d7d7d7;
+        white-space: pre-wrap;
+      }
+      .section {
+        page-break-inside: avoid;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Sprawozdanie z projektu: Kursy walut (NBP API)</h1>
+
+    <div class="meta">
+      <p>
+        <strong>Autor:</strong>
+        <span class="placeholder">[do uzupelnienia]</span>
+      </p>
+      <p>
+        <strong>Przedmiot:</strong>
+        <span class="placeholder">[do uzupelnienia]</span>
+      </p>
+      <p>
+        <strong>Grupa:</strong>
+        <span class="placeholder">[do uzupelnienia]</span>
+      </p>
+      <p><strong>Data:</strong> 2026-05-23</p>
+      <p>
+        <strong>Repozytorium:</strong>
+        https://github.com/Jezus-Handgun/ProjektZaliczeniowy
+      </p>
+    </div>
+
+    <section class="section">
+      <h2>1. Cel projektu</h2>
+      <p>
+        Celem projektu jest stworzenie aplikacji webowej do pobierania i
+        wyswietlania kursow walut z NBP API, z podzialem na lata, kwartaly,
+        miesiace oraz dni. Aplikacja sklada sie z niezaleznych modulow frontend
+        (Angular) oraz backend (FastAPI) i dziala w kontenerach Docker.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>2. Technologie i narzedzia</h2>
+      <ul>
+        <li>Frontend: Angular</li>
+        <li>Backend: FastAPI</li>
+        <li>Baza danych: PostgreSQL</li>
+        <li>Testy: Jasmine/Karma (frontend), Pytest + pytest-bdd (backend)</li>
+        <li>Konteneryzacja: Docker, docker-compose</li>
+        <li>API zewnetrzne: NBP API</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>3. Architektura rozwiazania</h2>
+      <h3>3.1 Moduly systemu</h3>
+      <ul>
+        <li>Frontend: interfejs uzytkownika, formularze, tabela danych.</li>
+        <li>Backend: API REST, komunikacja z NBP, zapis i odczyt z bazy.</li>
+        <li>Baza danych: przechowywanie kursow walut w tabeli.</li>
+      </ul>
+
+      <h3>3.2 Schemat komunikacji</h3>
+      <p>
+        Uzytkownik -> Frontend (Angular) -> Backend (FastAPI) -> NBP API + baza
+        danych.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>4. Baza danych</h2>
+      <h3>4.1 Struktura tabeli</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Pole</th>
+            <th>Typ</th>
+            <th>Opis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>id</td>
+            <td>integer</td>
+            <td>Klucz glowny</td>
+          </tr>
+          <tr>
+            <td>code</td>
+            <td>string(3)</td>
+            <td>Kod waluty (np. USD)</td>
+          </tr>
+          <tr>
+            <td>name</td>
+            <td>string</td>
+            <td>Nazwa waluty</td>
+          </tr>
+          <tr>
+            <td>rate</td>
+            <td>numeric</td>
+            <td>Kurs sredni</td>
+          </tr>
+          <tr>
+            <td>effective_date</td>
+            <td>date</td>
+            <td>Data obowiazywania kursu</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>5. Backend API</h2>
+      <h3>5.1 Endpoints</h3>
+      <ul>
+        <li>GET /health</li>
+        <li>GET /currencies</li>
+        <li>GET /currencies/{date}</li>
+        <li>GET /rates?start_date=YYYY-MM-DD&amp;end_date=YYYY-MM-DD</li>
+        <li>POST /currencies/fetch</li>
+      </ul>
+
+      <h3>5.2 Logika pobierania danych</h3>
+      <p>
+        Backend pobiera dane z NBP API dla wybranego zakresu dat, zapisuje je w
+        bazie danych i zwraca podsumowanie (inserted/updated/skipped).
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>6. Frontend</h2>
+      <h3>6.1 Funkcjonalnosci</h3>
+      <ul>
+        <li>Formularz zakresu dat.</li>
+        <li>Przycisk pobierania danych z NBP.</li>
+        <li>Przycisk ladowania danych z bazy.</li>
+        <li>Filtr po kodzie waluty.</li>
+        <li>Widok danych w podziale na lata/kwartaly/miesiace/dni.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>7. Testy</h2>
+      <h3>7.1 Testy backendu</h3>
+      <ul>
+        <li>Testy jednostkowe endpointow (Pytest).</li>
+        <li>Test BDD dla pobierania kursow (pytest-bdd).</li>
+      </ul>
+
+      <h3>7.2 Testy frontendu</h3>
+      <ul>
+        <li>Testy komponentu (klikniecie przyciskow, renderowanie).</li>
+        <li>Testy serwisu HTTP (Jasmine/Karma).</li>
+      </ul>
+
+      <h3>7.3 Wyniki testow</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Modul</th>
+            <th>Komenda</th>
+            <th>Wynik</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Backend</td>
+            <td><code>pytest</code></td>
+            <td>OK (3 tests passed)</td>
+          </tr>
+          <tr>
+            <td>Frontend</td>
+            <td><code>npm test</code></td>
+            <td>OK (5 tests passed)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>8. Instrukcja uruchomienia</h2>
+      <h3>8.1 Lokalnie</h3>
+      <pre>
+# backend
+cd backend
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+
+# frontend
+cd frontend
+npm install
+npm start
+      </pre>
+
+      <h3>8.2 Docker</h3>
+      <pre>
+docker compose up --build
+      </pre>
+
+      <p>
+        Frontend: http://localhost:4200<br />
+        Backend: http://localhost:8000
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>9. Raport z testow</h2>
+      <p>
+        Backend: 3 passed (Pytest + pytest-bdd). Frontend: 5 passed
+        (Jasmine/Karma).
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>10. Wnioski</h2>
+      <p class="placeholder">[do uzupelnienia]</p>
+    </section>
+
+    <section class="section">
+      <h2>11. Zalaczniki</h2>
+      <ul>
+        <li class="placeholder">[zrzuty ekranu interfejsu]</li>
+        <li>
+          Link do repozytorium:
+          https://github.com/Jezus-Handgun/ProjektZaliczeniowy
+        </li>
+      </ul>
+    </section>
+  </body>
+</html>

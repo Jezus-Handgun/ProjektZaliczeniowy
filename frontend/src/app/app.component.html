@@ -1,0 +1,185 @@
+<div class="page">
+  <header class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">NBP API</p>
+      <h1>Currency Rates Atlas</h1>
+      <p class="subtitle">
+        Fetch, store, and explore exchange rates by year, quarter, month, and
+        day.
+      </p>
+      <div class="stat-row">
+        <div class="stat">
+          <span class="label">Records</span>
+          <span class="value">{{ filteredRates.length }}</span>
+        </div>
+        <div class="stat">
+          <span class="label">Range</span>
+          <span class="value"
+            >{{ startDate }} to {{ endDate || startDate }}</span
+          >
+        </div>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="panel-title">Last fetch summary</div>
+      <div *ngIf="lastFetchSummary; else emptySummary" class="panel-content">
+        <div class="panel-line">
+          <span>Inserted</span>
+          <strong>{{ lastFetchSummary.inserted }}</strong>
+        </div>
+        <div class="panel-line">
+          <span>Updated</span>
+          <strong>{{ lastFetchSummary.updated }}</strong>
+        </div>
+        <div class="panel-line">
+          <span>Skipped</span>
+          <strong>{{ lastFetchSummary.skipped }}</strong>
+        </div>
+        <div class="panel-meta">
+          {{ lastFetchSummary.start_date }} to {{ lastFetchSummary.end_date }}
+        </div>
+      </div>
+      <ng-template #emptySummary>
+        <div class="panel-content muted">No fetch executed yet.</div>
+      </ng-template>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="card">
+      <h2>Data controls</h2>
+      <div class="fields">
+        <label class="field">
+          <span>Start date</span>
+          <input type="date" [(ngModel)]="startDate" name="startDate" />
+        </label>
+        <label class="field">
+          <span>End date</span>
+          <input type="date" [(ngModel)]="endDate" name="endDate" />
+        </label>
+      </div>
+      <div class="actions">
+        <button
+          class="btn primary"
+          (click)="fetchFromNbp()"
+          [disabled]="isFetching"
+          data-testid="fetch-button"
+        >
+          {{ isFetching ? "Fetching..." : "Fetch from NBP" }}
+        </button>
+        <button
+          class="btn ghost"
+          (click)="loadRates()"
+          [disabled]="isLoading"
+          data-testid="load-button"
+        >
+          {{ isLoading ? "Loading..." : "Load stored data" }}
+        </button>
+      </div>
+      <p class="hint">
+        Fetch pulls fresh data from NBP and saves it to the database. Load reads
+        the stored range to build the timeline view.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Filters</h2>
+      <label class="field">
+        <span>Currency code</span>
+        <input
+          type="text"
+          placeholder="e.g. USD"
+          [(ngModel)]="codeFilter"
+          (input)="onFilterChange()"
+          name="codeFilter"
+        />
+      </label>
+      <div class="status" role="status">
+        <div *ngIf="errorMessage" class="status-line error">
+          {{ errorMessage }}
+        </div>
+        <div
+          *ngIf="!errorMessage && (isFetching || isLoading)"
+          class="status-line"
+        >
+          Working on your request...
+        </div>
+        <div
+          *ngIf="!errorMessage && !isFetching && !isLoading"
+          class="status-line muted"
+        >
+          Ready to explore.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="timeline">
+    <div *ngIf="!groupedYears.length && !isLoading" class="empty">
+      No rates loaded yet. Use the controls above to fetch and load data.
+    </div>
+
+    <details
+      class="node year"
+      *ngFor="let year of groupedYears; trackBy: trackYear"
+      open
+    >
+      <summary>
+        <span class="title">Year {{ year.year }}</span>
+        <span class="badge">{{ year.count }} rates</span>
+      </summary>
+      <div class="node-children">
+        <details
+          class="node quarter"
+          *ngFor="let quarter of year.quarters; trackBy: trackQuarter"
+          open
+        >
+          <summary>
+            <span class="title">{{ quarterLabel(quarter.quarter) }}</span>
+            <span class="badge">{{ quarter.count }} rates</span>
+          </summary>
+          <div class="node-children">
+            <details
+              class="node month"
+              *ngFor="let month of quarter.months; trackBy: trackMonth"
+            >
+              <summary>
+                <span class="title">{{ monthLabel(month.month) }}</span>
+                <span class="badge">{{ month.count }} rates</span>
+              </summary>
+              <div class="node-children">
+                <details
+                  class="node day"
+                  *ngFor="let day of month.days; trackBy: trackDay"
+                >
+                  <summary>
+                    <span class="title">{{ day.date }}</span>
+                    <span class="badge">{{ day.count }} rates</span>
+                  </summary>
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Code</th>
+                          <th>Name</th>
+                          <th class="align-right">Rate</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let rate of day.rates; trackBy: trackRate">
+                          <td class="mono">{{ rate.code }}</td>
+                          <td>{{ rate.name }}</td>
+                          <td class="align-right mono">{{ rate.rate }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+              </div>
+            </details>
+          </div>
+        </details>
+      </div>
+    </details>
+  </section>
+</div>
